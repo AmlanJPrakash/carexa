@@ -1,16 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   ArrowUpRight,
+  Brain,
+  Heart,
   Linkedin,
+  Play,
+  Sparkles,
+  TrendingUp,
   X,
 } from 'lucide-react';
 import AnimatedContent from '../components/AnimatedContent';
-import { ScrollBlurText } from '../components/ScrollBlurText';
-import { EmpatheticBreak } from '../components/EmpatheticBreak';
 import { ICON_STROKE } from '../components/icons';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Leader {
   id: string;
@@ -21,21 +28,26 @@ interface Leader {
   bio: string[];
 }
 
-const pillars = [
+const milestones = [
   {
-    num: '01',
-    title: 'Clinician-directed action',
-    body: 'Prioritized queues and draft notes that keep clinical decisions with licensed teams.',
+    year: '2021',
+    title: 'Founded in New York',
+    body: 'Started to close the care gap between visits for chronic patients.',
   },
   {
-    num: '02',
-    title: 'Operational context',
-    body: 'Readings combined with encounters, calls, and care plans on one timeline.',
+    year: '2022',
+    title: 'First clinic pilots',
+    body: 'Three NY primary care clinics live; first Medicare claim approved in 14 days.',
   },
   {
-    num: '03',
-    title: 'Patient signals',
-    body: 'Vitals, symptoms, and check-ins captured continuously without manual charting.',
+    year: '2024',
+    title: 'EHR & automated engine',
+    body: 'Nine EHR integrations paired with trend detection and structured billing.',
+  },
+  {
+    year: '2026',
+    title: 'Scaling nationwide',
+    body: 'Expanding proactive continuous care across clinics and skilled nursing.',
   },
 ];
 
@@ -65,6 +77,39 @@ const leaders: Leader[] = [
   },
 ];
 
+const pedigreeItems = [
+  { label: 'Spikewell', sub: 'Healthcare AI' },
+  { label: 'Harborview / UW', sub: 'Clinical ops' },
+  { label: 'California QIO', sub: 'Medicare quality' },
+  { label: 'Corning Inc.', sub: '20+ patents' },
+  { label: 'MIT Sloan', sub: 'Executive MBA' },
+  { label: 'Harvard MPH', sub: 'Public health' },
+  { label: 'UVA PhD', sub: 'Engineering' },
+];
+
+const values = [
+  {
+    icon: Heart,
+    title: 'Patient first, always',
+    body: 'Every decision starts with the patient measuring vitals at home.',
+  },
+  {
+    icon: Brain,
+    title: 'Intelligence with humility',
+    body: 'AI removes friction; nurses and physicians stay in control.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Radical simplicity',
+    body: 'The best technology disappears—clear for patients and staff alike.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Outcomes over optics',
+    body: 'Measured in steadier patients and lighter days for care teams.',
+  },
+];
+
 const featureCards = [
   {
     tag: 'Article',
@@ -88,13 +133,58 @@ const featureCards = [
   },
 ];
 
+/** Single-axis continuous spine segment shared across blue and white bands. */
+function SpineLine({
+  tone,
+  className = '',
+}: {
+  tone: 'light' | 'blue';
+  className?: string;
+}) {
+  const railColor = tone === 'light' ? 'bg-white/25' : 'bg-[#dbe7f5]';
+  const fillColor = tone === 'light' ? 'bg-white' : 'bg-[#005eb8]';
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-y-0 left-5 z-10 w-px sm:left-8 lg:left-[48px] ${className}`}
+    >
+      <div className={`h-full w-full ${railColor}`} />
+      <div
+        data-spine-progress
+        className={`absolute inset-x-0 top-0 h-full origin-top ${fillColor}`}
+        style={{ transform: 'scaleY(0)' }}
+      />
+    </div>
+  );
+}
+
+/** Node dot anchored directly on the continuous spine line. */
+function SpineNode({ tone }: { tone: 'light' | 'blue' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute left-5 top-1.5 z-20 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 sm:left-8 lg:left-[48px] ${
+        tone === 'light'
+          ? 'border-white bg-[#052a73]'
+          : 'border-[#005eb8] bg-white'
+      }`}
+    />
+  );
+}
+
 interface AboutPageProps {
   onBookDemo: () => void;
 }
 
 export function AboutPage({ onBookDemo: _onBookDemo }: AboutPageProps) {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   const [selectedLeader, setSelectedLeader] = useState<Leader | null>(null);
   const [isClosing, setIsClosing] = useState(false);
+  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
+  const [videoMissing, setVideoMissing] = useState(false);
 
   const openLeader = (leader: Leader) => {
     setIsClosing(false);
@@ -108,6 +198,18 @@ export function AboutPage({ onBookDemo: _onBookDemo }: AboutPageProps) {
       setSelectedLeader(null);
       setIsClosing(false);
     }, 180);
+  };
+
+  const handlePlayVideo = () => {
+    setVideoMissing(false);
+    setIsPlayingVideo(true);
+    window.setTimeout(() => {
+      if (videoRef.current) {
+        videoRef.current.play().catch(() => {
+          setVideoMissing(true);
+        });
+      }
+    }, 50);
   };
 
   useEffect(() => {
@@ -132,275 +234,488 @@ export function AboutPage({ onBookDemo: _onBookDemo }: AboutPageProps) {
     };
   }, [selectedLeader]);
 
+  // Continuous scroll-linked spine line & fade-in / fade-out chapter choreography
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = gsap.context(() => {
+      const bars = gsap.utils.toArray<HTMLElement>('[data-spine-progress]');
+      if (prefersReduced) {
+        bars.forEach((bar) => gsap.set(bar, { scaleY: 1 }));
+        return;
+      }
+
+      // Draw each spine segment seamlessly as its band scrolls through center viewport
+      bars.forEach((bar) => {
+        const hostBand = bar.closest('[data-spine-band]');
+        if (!hostBand) return;
+        gsap.fromTo(
+          bar,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: hostBand,
+              start: 'top 62%',
+              end: 'bottom 62%',
+              scrub: 0.35,
+            },
+          }
+        );
+      });
+
+      // Gentle scroll-linked fade-in / fade-out on chapter headers
+      const chapters = gsap.utils.toArray<HTMLElement>('[data-chapter-fade]');
+      chapters.forEach((el) => {
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              end: 'bottom 12%',
+              scrub: 0.4,
+            },
+          })
+          .fromTo(
+            el,
+            { opacity: 0.18, y: 22 },
+            { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }
+          )
+          .to(el, { opacity: 1, y: 0, duration: 0.44 })
+          .to(el, { opacity: 0.22, y: -14, duration: 0.28, ease: 'power2.in' });
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const [featuredMedia, ...otherMedia] = featureCards;
 
   return (
-    <div className="bg-white text-[#0f172a]">
-      {/* Asymmetric Full-Bleed Royal-Blue Hero (~80% viewport) with seamless right-edge blend */}
-      <section className="carexa-royal-gradient relative flex min-h-[80svh] w-full items-center overflow-hidden text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] overflow-hidden lg:block"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 16%, black 44%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 16%, black 44%, black 100%)',
-          }}
-        >
-          <img
-            src="/assets/org-health-systems-v2.jpg"
-            alt="Clinicians walking through a serene modern hospital atrium in overcast daylight"
-            className="h-full w-full object-cover object-center saturate-[0.92] contrast-[1.04]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#020a24]/65 via-[#041848]/20 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#020a24]/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#020a24]/35 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-12 lg:px-10">
-          <AnimatedContent
-            trigger="mount"
-            distance={30}
-            duration={0.95}
-            ease="expo.out"
-            blur={8}
-            stagger={0.1}
-            className="lg:col-span-6"
-          >
-            <h1 className="font-display text-[42px] font-light leading-[1.04] tracking-[-0.035em] sm:text-[58px] lg:text-[68px]">
-              About{' '}
-              <span className="block text-[#8ac4ff]">Carexa Health</span>
-            </h1>
-            <p className="mt-6 max-w-[500px] text-[16.5px] font-light leading-[1.68] text-white/86 sm:text-[18px]">
-              Building software that helps care teams remain connected to patients across the time between visits, transitions, and settings.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#leadership"
-                className="inline-flex h-[46px] items-center justify-center rounded-[8px] bg-white px-7 font-display text-[14.5px] font-semibold text-[#051d54] transition hover:bg-[#e6f2ff]"
-              >
-                Meet our team
-              </a>
-            </div>
-          </AnimatedContent>
-
-          <AnimatedContent
-            trigger="mount"
-            distance={30}
-            duration={0.95}
-            delay={0.1}
-            blur={6}
-            ease="expo.out"
-            className="lg:hidden"
-          >
-            <div className="overflow-hidden rounded-[12px] border border-white/15 bg-[#020c26]">
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  src="/assets/org-health-systems-v2.jpg"
-                  alt="Clinicians walking through a serene modern hospital atrium in overcast daylight"
-                  className="h-full w-full object-cover object-center saturate-[0.9] contrast-[1.03]"
-                />
-              </div>
-            </div>
-          </AnimatedContent>
-        </div>
-      </section>
-
-      {/* Asymmetric 5 / 7 Mission & Operating Pillars */}
-      <section className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <ScrollBlurText blur={10} y={24}>
-              <h2 className="font-display text-[34px] font-light leading-[1.08] tracking-[-0.03em] text-[#051d54] sm:text-[46px]">
-                Extend the reach of{' '}
-                <span className="block text-[#005eb8]">every care team.</span>
-              </h2>
-              <p className="mt-5 max-w-[420px] text-[15.5px] leading-[1.7] text-[#475569]">
-                Our mission is to reduce avoidable operational burden and help organizations deliver more consistent continuous care through connected data, coordinated workflows, patient engagement, and responsible intelligence.
-              </p>
-            </ScrollBlurText>
-          </div>
-
-          <AnimatedContent
-            distance={22}
-            duration={0.75}
-            stagger={0.07}
-            blur={4}
-            ease="expo.out"
-            className="divide-y divide-[#e2e8f0] border-y border-[#e2e8f0] lg:col-span-7"
-          >
-            {pillars.map((p) => (
-              <div
-                key={p.num}
-                className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-              >
-                <div className="flex items-baseline gap-3 sm:col-span-5">
-                  <span className="font-mono text-[12px] font-semibold text-[#005eb8]">
-                    {p.num}
-                  </span>
-                  <h3 className="font-display text-[17.5px] font-semibold leading-[1.3] text-[#051d54]">
-                    {p.title}
-                  </h3>
-                </div>
-                <p className="text-[14.5px] leading-[1.62] text-[#475569] sm:col-span-7">
-                  {p.body}
-                </p>
-              </div>
-            ))}
-          </AnimatedContent>
-        </div>
-      </section>
-
-      {/* Full-Bleed Editorial Leadership Quote Break */}
-      <EmpatheticBreak
-        image="/assets/org-aco-v2.jpg"
-        imageAlt="Carexa operations leaders collaborating around a calm sunlit table"
-        quote="“Continuous care works best when clinicians share one clear picture of what changed, what needs action, and what has already been documented.”"
-        caption="Carexa Clinical Leadership · Quality, Patient Safety & Care Operations"
-        objectPosition="object-[50%_28%]"
-      />
-
-      {/* Asymmetric 4 / 8 Leadership Grid + Interactive Bio Modal */}
+    <div ref={pageRef} className="bg-white text-[#0f172a]">
+      {/* =========================================================
+          CHAPTER 01 — Full-Page Blue Gradient Hero + Mission
+          White spine line begins here and flows into white below
+         ========================================================= */}
       <section
-        id="leadership"
-        className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:px-10"
+        data-spine-band
+        className="amaterasu-gradient relative w-full overflow-hidden text-white"
       >
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <ScrollBlurText blur={10} y={22}>
-              <h2 className="font-display text-[34px] font-light leading-[1.08] tracking-[-0.03em] text-[#051d54] sm:text-[46px]">
-                Meet our{' '}
-                <span className="block text-[#005eb8]">leadership.</span>
-              </h2>
-              <p className="mt-5 max-w-[340px] text-[15px] leading-[1.68] text-[#475569]">
-                Complementary engineering and clinical operations leadership focused on putting responsible technology to work across health systems.
-              </p>
-            </ScrollBlurText>
-          </div>
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <SpineLine tone="light" />
 
-          <AnimatedContent
-            distance={28}
-            duration={0.8}
-            stagger={0.12}
-            blur={5}
-            ease="expo.out"
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8"
-          >
-            {leaders.map((leader) => (
-              <button
-                key={leader.id}
-                type="button"
-                onClick={() => openLeader(leader)}
-                className="group flex flex-col overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white text-left transition-colors hover:border-[#005eb8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005eb8]"
-              >
-                <div className="aspect-[4/4] w-full overflow-hidden bg-[#eff6ff]">
-                  <img
-                    src={leader.img}
-                    alt={leader.name}
-                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-4 p-6">
-                  <div>
-                    <h3 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#051d54] transition-colors group-hover:text-[#005eb8]">
-                      {leader.name}
-                    </h3>
-                    <p className="mt-0.5 text-[14.5px] text-[#64748b]">{leader.role}</p>
-                  </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#e2e8f0] bg-[#f8fafc] text-[#475569] transition-colors group-hover:border-[#005eb8] group-hover:bg-[#eff6ff] group-hover:text-[#005eb8]">
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={ICON_STROKE} />
-                  </span>
-                </div>
-              </button>
-            ))}
-          </AnimatedContent>
-        </div>
-      </section>
-
-      {/* Asymmetric Media & Features Bento */}
-      <section className="w-full bg-gradient-to-b from-[#f8fbff] via-[#f8fbff] to-white">
-        <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <ScrollBlurText blur={10} y={20}>
-              <h2 className="font-display text-[32px] font-light leading-[1.08] tracking-[-0.03em] text-[#051d54] sm:text-[44px]">
-                Media &amp; <span className="text-[#005eb8]">features.</span>
-              </h2>
-            </ScrollBlurText>
-            <Link
-              to="/company/features"
-              className="group inline-flex items-center gap-2 font-display text-[14.5px] font-semibold text-[#005eb8] hover:text-[#051d54]"
-            >
-              <span>View all media</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                strokeWidth={ICON_STROKE}
-              />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Lead Featured Article */}
+          {/* Opening Full-Viewport About Title */}
+          <div className="relative flex min-h-[92svh] flex-col justify-center pb-20 pl-9 pt-28 sm:pl-14 lg:pl-20">
+            <SpineNode tone="light" />
             <AnimatedContent
-              distance={26}
-              duration={0.8}
-              blur={4}
+              trigger="mount"
+              distance={34}
+              duration={1.0}
               ease="expo.out"
-              className="lg:col-span-6"
+              blur={10}
+              stagger={0.12}
+              className="max-w-[820px]"
             >
-              <Link
-                to="/company/features"
-                className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white transition-colors hover:border-[#005eb8]"
-              >
-                <div className="aspect-[16/10] w-full flex-1 overflow-hidden bg-[#f2f6fb]">
-                  <img
-                    src={featuredMedia.img}
-                    alt={featuredMedia.title}
-                    className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-7">
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#005eb8]">
-                    {featuredMedia.tag}
-                  </p>
-                  <h3 className="mt-2 font-display text-[21px] font-semibold leading-[1.3] text-[#051d54] transition-colors group-hover:text-[#005eb8]">
-                    {featuredMedia.title}
-                  </h3>
-                </div>
-              </Link>
+              <h1 className="font-display text-[48px] font-light leading-[1.02] tracking-[-0.04em] sm:text-[72px] lg:text-[88px]">
+                About{' '}
+                <span className="block text-[#93c5fd]">Carexa Health.</span>
+              </h1>
+              <p className="mt-8 max-w-[540px] text-[18px] font-light leading-[1.6] text-white/85 sm:text-[21px]">
+                Software that keeps care teams connected to patients across every day between visits.
+              </p>
             </AnimatedContent>
 
-            {/* Stacked Right Companion List */}
-            <AnimatedContent
-              distance={26}
-              duration={0.8}
-              stagger={0.08}
-              blur={4}
-              ease="expo.out"
-              className="flex flex-col gap-5 lg:col-span-6"
+            {/* Subtle scroll cue */}
+            <div className="mt-16 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
+              <span>Scroll the story</span>
+              <span className="h-px w-10 bg-white/40" />
+            </div>
+          </div>
+
+          {/* Our Mission — Full-bleed continuation inside the blue gradient */}
+          <div className="relative border-t border-white/15 pb-28 pl-9 pt-24 sm:pb-36 sm:pl-14 sm:pt-32 lg:pl-20">
+            <SpineNode tone="light" />
+            <div
+              data-chapter-fade
+              className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14"
             >
-              {otherMedia.map((card, i) => (
-                <Link
-                  key={i}
-                  to="/company/features"
-                  className="group grid grid-cols-12 items-center overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white transition-colors hover:border-[#005eb8]"
-                >
-                  <div className="col-span-5 h-full min-h-[112px] overflow-hidden bg-[#f2f6fb] sm:col-span-4">
+              <div className="lg:col-span-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93c5fd]">
+                  01 · Our mission
+                </p>
+                <h2 className="mt-4 font-display text-[34px] font-light leading-[1.08] tracking-[-0.03em] sm:text-[46px]">
+                  Extend every care team.
+                </h2>
+              </div>
+              <div className="lg:col-span-8">
+                <p className="max-w-[660px] font-display text-[22px] font-light leading-[1.45] tracking-[-0.02em] text-white/92 sm:text-[28px] lg:text-[32px]">
+                  Reduce avoidable burden so organizations can deliver consistent continuous care—through connected signals, coordinated workflows, and clinician-directed intelligence.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          CHAPTER 02 — From Idea to Platform (Minimal, 4 Years)
+          Pure white canvas linked by the continuous spine
+         ========================================================= */}
+      <section data-spine-band className="relative w-full bg-white">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <SpineLine tone="blue" />
+
+          <div className="relative py-24 pl-9 sm:py-32 sm:pl-14 lg:py-36 lg:pl-20">
+            <SpineNode tone="blue" />
+            <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+              <div data-chapter-fade className="lg:sticky lg:top-28 lg:col-span-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#005eb8]">
+                  02 · Journey
+                </p>
+                <h2 className="mt-4 font-display text-[36px] font-light leading-[1.06] tracking-[-0.03em] text-[#051d54] sm:text-[48px]">
+                  From idea to{' '}
+                  <span className="block text-[#005eb8]">platform.</span>
+                </h2>
+              </div>
+
+              <AnimatedContent
+                distance={24}
+                duration={0.8}
+                stagger={0.1}
+                blur={5}
+                ease="expo.out"
+                className="divide-y divide-[#e2e8f0] border-y border-[#e2e8f0] lg:col-span-8"
+              >
+                {milestones.map((item) => (
+                  <div
+                    key={item.year}
+                    className="group grid grid-cols-1 gap-3 py-8 sm:grid-cols-[110px_1fr] sm:items-baseline sm:gap-8 sm:py-9"
+                  >
+                    <span className="font-mono text-[22px] font-semibold tracking-[-0.03em] text-[#005eb8] sm:text-[26px]">
+                      {item.year}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#051d54] transition-colors group-hover:text-[#005eb8] sm:text-[22px]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 max-w-[460px] text-[15px] leading-[1.62] text-[#475569]">
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </AnimatedContent>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          CHAPTER 03 — Founder Video Spotlight
+          Full royal-blue gradient band; spine flips back to white
+         ========================================================= */}
+      <section
+        data-spine-band
+        className="carexa-royal-gradient relative w-full overflow-hidden text-white"
+      >
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <SpineLine tone="light" />
+
+          <div className="relative py-24 pl-9 sm:py-32 sm:pl-14 lg:py-36 lg:pl-20">
+            <SpineNode tone="light" />
+            <div data-chapter-fade className="max-w-[640px]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93c5fd]">
+                03 · Founder message
+              </p>
+              <h2 className="mt-4 font-display text-[34px] font-light leading-[1.08] tracking-[-0.03em] sm:text-[48px]">
+                Why we built Carexa.
+              </h2>
+            </div>
+
+            <AnimatedContent
+              distance={30}
+              duration={0.9}
+              blur={6}
+              ease="expo.out"
+              className="mt-12"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] border border-white/20 bg-[#020c26]">
+                {isPlayingVideo && !videoMissing ? (
+                  <video
+                    ref={videoRef}
+                    src="/assets/founder-message.mp4"
+                    controls
+                    playsInline
+                    onError={() => setVideoMissing(true)}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <>
                     <img
-                      src={card.img}
-                      alt={card.title}
+                      src="/assets/org-aco-v2.jpg"
+                      alt="Carexa Health founders discussing continuous care"
+                      className="h-full w-full object-cover object-[50%_28%] saturate-[0.88] contrast-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#020c26]/80 via-[#041848]/35 to-transparent" />
+
+                    <button
+                      type="button"
+                      onClick={handlePlayVideo}
+                      aria-label="Play founder message video"
+                      className="group absolute inset-0 flex flex-col items-center justify-center gap-5 focus:outline-none"
+                    >
+                      <span className="flex h-20 w-20 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-[8px] transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:text-[#051d54]">
+                        <Play className="ml-1 h-7 w-7" strokeWidth={ICON_STROKE} />
+                      </span>
+                      <span className="font-display text-[15px] font-medium tracking-[-0.01em] text-white/90">
+                        {videoMissing
+                          ? 'Founder video coming soon'
+                          : 'Watch the founder story'}
+                      </span>
+                    </button>
+
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-6 py-5 sm:px-8">
+                      <p className="font-display text-[14.5px] font-medium text-white/90">
+                        BK Nayak &amp; Joseph De Veyra
+                      </p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/65">
+                        Co-founders
+                      </p>
+                    </div>
+                  </>
+                )}
+              </div>
+            </AnimatedContent>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          CHAPTER 04 — The Founders + Pedigree Strip
+          Pure white canvas linked by the continuous spine
+         ========================================================= */}
+      <section
+        id="leadership"
+        data-spine-band
+        className="relative w-full scroll-mt-24 bg-white"
+      >
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <SpineLine tone="blue" />
+
+          <div className="relative py-24 pl-9 sm:py-32 sm:pl-14 lg:pl-20">
+            <SpineNode tone="blue" />
+            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+              <div data-chapter-fade className="lg:sticky lg:top-28 lg:col-span-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#005eb8]">
+                  04 · Founders
+                </p>
+                <h2 className="mt-4 font-display text-[36px] font-light leading-[1.06] tracking-[-0.03em] text-[#051d54] sm:text-[48px]">
+                  Engineering meets{' '}
+                  <span className="block text-[#005eb8]">clinical care.</span>
+                </h2>
+              </div>
+
+              <AnimatedContent
+                distance={28}
+                duration={0.8}
+                stagger={0.12}
+                blur={5}
+                ease="expo.out"
+                className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8"
+              >
+                {leaders.map((leader) => (
+                  <button
+                    key={leader.id}
+                    type="button"
+                    onClick={() => openLeader(leader)}
+                    className="group flex flex-col overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white text-left transition-colors hover:border-[#005eb8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005eb8]"
+                  >
+                    <div className="aspect-[4/4] w-full overflow-hidden bg-[#eff6ff]">
+                      <img
+                        src={leader.img}
+                        alt={leader.name}
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-4 p-6">
+                      <div>
+                        <h3 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#051d54] transition-colors group-hover:text-[#005eb8]">
+                          {leader.name}
+                        </h3>
+                        <p className="mt-0.5 text-[14.5px] text-[#64748b]">{leader.role}</p>
+                      </div>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#e2e8f0] bg-[#f8fafc] text-[#475569] transition-colors group-hover:border-[#005eb8] group-hover:bg-[#eff6ff] group-hover:text-[#005eb8]">
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={ICON_STROKE} />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </AnimatedContent>
+            </div>
+
+            {/* Founder Pedigree Strip */}
+            <div className="mt-16 border-t border-[#e2e8f0] pt-10">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#64748b] lg:col-span-3">
+                  Built by leaders from
+                </p>
+                <div className="flex flex-wrap gap-x-8 gap-y-4 lg:col-span-9 lg:justify-between">
+                  {pedigreeItems.map((item) => (
+                    <div key={item.label} className="min-w-[104px]">
+                      <p className="font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[#051d54]">
+                        {item.label}
+                      </p>
+                      <p className="mt-0.5 text-[12px] text-[#64748b]">{item.sub}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* =========================================================
+              CHAPTER 05 — What Carexa Stands For
+             ========================================================= */}
+          <div className="relative border-t border-[#e2e8f0] py-24 pl-9 sm:py-32 sm:pl-14 lg:pl-20">
+            <SpineNode tone="blue" />
+            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+              <div data-chapter-fade className="lg:sticky lg:top-28 lg:col-span-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#005eb8]">
+                  05 · Values
+                </p>
+                <h2 className="mt-4 font-display text-[36px] font-light leading-[1.06] tracking-[-0.03em] text-[#051d54] sm:text-[48px]">
+                  What Carexa{' '}
+                  <span className="block text-[#005eb8]">stands for.</span>
+                </h2>
+              </div>
+
+              <AnimatedContent
+                distance={24}
+                duration={0.78}
+                stagger={0.08}
+                blur={4}
+                ease="expo.out"
+                className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8"
+              >
+                {values.map((val, i) => {
+                  const Icon = val.icon;
+                  return (
+                    <div
+                      key={val.title}
+                      className="group flex flex-col justify-between rounded-[12px] border border-[#e2e8f0] bg-[#f8fbff] p-7 transition-colors hover:border-[#005eb8] hover:bg-white"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#dbe7f5] bg-white text-[#005eb8] transition-colors group-hover:border-[#005eb8] group-hover:bg-[#005eb8] group-hover:text-white">
+                          <Icon className="h-[18px] w-[18px]" strokeWidth={ICON_STROKE} />
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold text-[#94a3b8]">
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <div className="mt-8">
+                        <h3 className="font-display text-[19px] font-semibold tracking-[-0.015em] text-[#051d54]">
+                          {val.title}
+                        </h3>
+                        <p className="mt-2 text-[14.5px] leading-[1.62] text-[#475569]">
+                          {val.body}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </AnimatedContent>
+            </div>
+          </div>
+
+          {/* =========================================================
+              CHAPTER 06 — Media & Features
+             ========================================================= */}
+          <div className="relative border-t border-[#e2e8f0] py-24 pl-9 sm:py-32 sm:pl-14 lg:pl-20">
+            <SpineNode tone="blue" />
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <div data-chapter-fade>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#005eb8]">
+                  06 · Press &amp; media
+                </p>
+                <h2 className="mt-3 font-display text-[32px] font-light leading-[1.08] tracking-[-0.03em] text-[#051d54] sm:text-[44px]">
+                  Media &amp; <span className="text-[#005eb8]">features.</span>
+                </h2>
+              </div>
+              <Link
+                to="/company/features"
+                className="group inline-flex items-center gap-2 font-display text-[14.5px] font-semibold text-[#005eb8] hover:text-[#051d54]"
+              >
+                <span>View all media</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  strokeWidth={ICON_STROKE}
+                />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <AnimatedContent
+                distance={26}
+                duration={0.8}
+                blur={4}
+                ease="expo.out"
+                className="lg:col-span-6"
+              >
+                <Link
+                  to="/company/features"
+                  className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white transition-colors hover:border-[#005eb8]"
+                >
+                  <div className="aspect-[16/10] w-full flex-1 overflow-hidden bg-[#f2f6fb]">
+                    <img
+                      src={featuredMedia.img}
+                      alt={featuredMedia.title}
                       className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="col-span-7 p-5 sm:col-span-8 sm:p-6">
+                  <div className="p-7">
                     <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#005eb8]">
-                      {card.tag}
+                      {featuredMedia.tag}
                     </p>
-                    <p className="mt-1.5 font-display text-[15.5px] font-semibold leading-[1.35] text-[#051d54] transition-colors group-hover:text-[#005eb8]">
-                      {card.title}
-                    </p>
+                    <h3 className="mt-2 font-display text-[21px] font-semibold leading-[1.3] text-[#051d54] transition-colors group-hover:text-[#005eb8]">
+                      {featuredMedia.title}
+                    </h3>
                   </div>
                 </Link>
-              ))}
-            </AnimatedContent>
+              </AnimatedContent>
+
+              <AnimatedContent
+                distance={26}
+                duration={0.8}
+                stagger={0.08}
+                blur={4}
+                ease="expo.out"
+                className="flex flex-col gap-5 lg:col-span-6"
+              >
+                {otherMedia.map((card, i) => (
+                  <Link
+                    key={i}
+                    to="/company/features"
+                    className="group grid grid-cols-12 items-center overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white transition-colors hover:border-[#005eb8]"
+                  >
+                    <div className="col-span-5 h-full min-h-[112px] overflow-hidden bg-[#f2f6fb] sm:col-span-4">
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="col-span-7 p-5 sm:col-span-8 sm:p-6">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#005eb8]">
+                        {card.tag}
+                      </p>
+                      <p className="mt-1.5 font-display text-[15.5px] font-semibold leading-[1.35] text-[#051d54] transition-colors group-hover:text-[#005eb8]">
+                        {card.title}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </AnimatedContent>
+            </div>
           </div>
         </div>
       </section>

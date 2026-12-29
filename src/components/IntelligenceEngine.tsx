@@ -9,8 +9,7 @@ import {
   FileCheck2,
   GitBranch,
 } from 'lucide-react';
-import { MinimalFeatureCard } from './MinimalFeatureCard';
-import { ICON_STROKE, platformIcons, type PlatformModuleId } from './icons';
+import { ICON_STROKE } from './icons';
 
 type StageKey = 'signals' | 'engine' | 'action';
 
@@ -21,39 +20,6 @@ const stages: { key: StageKey; num: string; label: string }[] = [
 ];
 
 const engineChips = ['Link', 'Trend', 'Rank', 'Route'];
-
-const moduleCards: { id: PlatformModuleId; name: string; summary: string }[] = [
-  {
-    id: 'monitor',
-    name: 'Monitor',
-    summary: 'Readings and symptoms in one longitudinal view.',
-  },
-  {
-    id: 'flow',
-    name: 'Flow',
-    summary: 'Tasks, handoffs, and escalation workflows.',
-  },
-  {
-    id: 'engage',
-    name: 'Engage',
-    summary: 'Outreach, reminders, education, and telehealth.',
-  },
-  {
-    id: 'copilot',
-    name: 'Copilot',
-    summary: 'Summaries and drafts for clinician review.',
-  },
-  {
-    id: 'predict',
-    name: 'Predict',
-    summary: 'Trends and configurable risk signals.',
-  },
-  {
-    id: 'connect',
-    name: 'Connect',
-    summary: 'Supported devices and EHR systems connected.',
-  },
-];
 
 const inputNodes = [
   { icon: Activity, label: 'Devices' },
@@ -445,19 +411,6 @@ export function IntelligenceEngine() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Concise Six-Module Benefit Cards */}
-        <div className="mt-16 grid grid-cols-1 gap-5 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
-          {moduleCards.map((mod) => (
-            <MinimalFeatureCard
-              key={mod.id}
-              icon={platformIcons[mod.id]}
-              title={mod.name}
-              description={mod.summary}
-              to={`/platform/${mod.id}`}
-            />
-          ))}
         </div>
       </div>
     </section>

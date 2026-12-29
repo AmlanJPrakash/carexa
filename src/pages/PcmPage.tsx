@@ -75,74 +75,61 @@ interface PcmPageProps {
 export function PcmPage({ onBookDemo }: PcmPageProps) {
   return (
     <div className="bg-white text-[#0f172a]">
-      {/* Asymmetric Full-Bleed Royal-Blue Hero (~80% viewport) with seamless right-edge portrait blend */}
-      <section className="carexa-royal-gradient relative flex min-h-[80svh] w-full items-center overflow-hidden text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] overflow-hidden lg:block"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 16%, black 44%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 16%, black 44%, black 100%)',
-          }}
-        >
-          <img
-            src="/assets/pcm-empathetic-care.jpg"
-            alt="Clinician seated eye-to-eye explaining a specialist care plan warmly to a patient and spouse"
-            className="h-full w-full object-cover object-[50%_28%] saturate-[0.92] contrast-[1.04]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#020a24]/65 via-[#041848]/20 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#020a24]/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#020a24]/35 to-transparent" />
+      {/* Full-View 50/50 Architectural Split Hero */}
+      <section className="relative grid min-h-[100svh] w-full grid-cols-1 overflow-hidden lg:grid-cols-12">
+        {/* Left Royal-Blue Architectural Panel */}
+        <div className="carexa-royal-gradient relative flex items-center text-white lg:col-span-6">
+          <div className="ml-auto flex w-full max-w-[640px] flex-col justify-center px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:px-14">
+            <AnimatedContent
+              trigger="mount"
+              distance={30}
+              duration={0.95}
+              ease="expo.out"
+              blur={8}
+              stagger={0.1}
+            >
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93c5fd]">
+                Program · PCM
+              </p>
+              <h1 className="mt-4 font-display text-[42px] font-light leading-[1.03] tracking-[-0.038em] sm:text-[56px] lg:text-[64px]">
+                Principal Care{' '}
+                <span className="block text-[#93c5fd]">Management</span>
+              </h1>
+              <p className="mt-6 max-w-[460px] text-[16.5px] font-light leading-[1.68] text-white/86 sm:text-[18px]">
+                Specialist-led monthly management for patients navigating one complex, high-risk condition — no device required.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={onBookDemo}
+                  className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[8px] bg-white px-7 font-display text-[14.5px] font-semibold text-[#051d54] transition hover:bg-[#e6f2ff]"
+                >
+                  <span>Talk to our team</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={ICON_STROKE} />
+                </button>
+              </div>
+            </AnimatedContent>
+          </div>
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-12 lg:px-10">
-          <AnimatedContent
-            trigger="mount"
-            distance={30}
-            duration={0.95}
-            ease="expo.out"
-            blur={8}
-            stagger={0.1}
-            className="lg:col-span-6"
-          >
-            <h1 className="font-display text-[40px] font-light leading-[1.04] tracking-[-0.035em] sm:text-[56px] lg:text-[64px]">
-              Principal Care{' '}
-              <span className="block text-[#8ac4ff]">Management</span>
-            </h1>
-            <p className="mt-6 max-w-[500px] text-[16.5px] font-light leading-[1.68] text-white/86 sm:text-[18px]">
-              Focused monthly care management for patients navigating a single complex, high-risk condition — no device required.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onBookDemo}
-                className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[8px] bg-white px-7 font-display text-[14.5px] font-semibold text-[#051d54] transition hover:bg-[#e6f2ff]"
-              >
-                <span>Talk to our team</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={ICON_STROKE} />
-              </button>
-            </div>
-          </AnimatedContent>
-
-          <AnimatedContent
-            trigger="mount"
-            distance={30}
-            duration={0.95}
-            delay={0.1}
-            blur={6}
-            ease="expo.out"
-            className="lg:hidden"
-          >
-            <div className="overflow-hidden rounded-[12px] border border-white/15 bg-[#020c26]">
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  src="/assets/pcm-empathetic-care.jpg"
-                  alt="Clinician seated eye-to-eye explaining a specialist care plan warmly to a patient and spouse"
-                  className="h-full w-full object-cover object-[50%_30%] saturate-[0.9] contrast-[1.03]"
-                />
-              </div>
-            </div>
-          </AnimatedContent>
+        {/* Right Full-Bleed Architectural Portrait Panel */}
+        <div className="relative flex min-h-[380px] flex-col bg-[#f8fbff] lg:col-span-6 lg:min-h-[100svh]">
+          <div className="relative flex-1 overflow-hidden">
+            <img
+              src="/assets/pcm-empathetic-care.jpg"
+              alt="Clinician seated eye-to-eye explaining a specialist care plan warmly to a patient and spouse"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_26%] saturate-[0.92] contrast-[1.04]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e8f0] bg-white px-6 py-4 sm:px-8">
+            <span className="font-display text-[13.5px] font-semibold text-[#051d54]">
+              One complex condition · 30+ min / mo
+            </span>
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#005eb8]">
+              Specialist-led care
+            </span>
+          </div>
         </div>
       </section>
 

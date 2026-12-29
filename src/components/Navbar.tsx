@@ -298,52 +298,53 @@ export function Navbar({
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           {/* Flush Full-Width Fixed Top Navbar */}
-          <nav className="flex h-[64px] w-full items-center justify-between">
-            {/* Left: Logo + Nav Links grouped cleanly */}
-            <div className="flex items-center gap-6 xl:gap-8">
+          <nav className="flex h-[64px] w-full items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+            {/* Left: Logo */}
+            <div className="flex items-center justify-start">
               <Link to="/" className="shrink-0" onClick={() => setOpenMenu(null)}>
                 <CarexaLogo dark={dark} className="h-[22px] w-auto" />
               </Link>
+            </div>
 
-              <div className="hidden items-center gap-1 lg:flex">
-                {menuGroups.map((group) => {
-                  const isRouteActive = pathname.startsWith(group.basePath);
-                  const isOpen = openMenu === group.id;
-                  return (
-                    <button
-                      key={group.id}
-                      type="button"
-                      onMouseEnter={() => setOpenMenu(group.id)}
-                      onClick={() => setOpenMenu(isOpen ? null : group.id)}
-                      className={`flex h-[38px] items-center gap-1 rounded-[8px] px-3.5 text-[14px] font-medium tracking-[-0.005em] transition-colors duration-200 ${dark
-                        ? isOpen || isRouteActive
-                          ? 'bg-white/15 text-white'
-                          : 'text-white/85 hover:bg-white/10 hover:text-white'
-                        : isOpen || isRouteActive
-                          ? 'bg-[#eff6ff] text-[#002d5e]'
-                          : 'text-[#334155] hover:bg-[#f8fafc] hover:text-[#0f172a]'
+            {/* Center: Main Hover Nav Links */}
+            <div className="hidden items-center justify-center gap-4 lg:flex xl:gap-6">
+              {menuGroups.map((group) => {
+                const isRouteActive = pathname.startsWith(group.basePath);
+                const isOpen = openMenu === group.id;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    onMouseEnter={() => setOpenMenu(group.id)}
+                    onClick={() => setOpenMenu(isOpen ? null : group.id)}
+                    className={`flex h-[38px] items-center gap-1.5 rounded-[8px] px-4 text-[14px] font-medium tracking-[-0.005em] transition-colors duration-200 ${dark
+                      ? isOpen || isRouteActive
+                        ? 'bg-white/15 text-white'
+                        : 'text-white/85 hover:bg-white/10 hover:text-white'
+                      : isOpen || isRouteActive
+                        ? 'bg-[#eff6ff] text-[#002d5e]'
+                        : 'text-[#334155] hover:bg-[#f8fafc] hover:text-[#0f172a]'
+                      }`}
+                  >
+                    <span>{group.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen
+                        ? dark
+                          ? 'rotate-180 text-white'
+                          : 'rotate-180 text-[#005eb8]'
+                        : dark
+                          ? 'text-white/65'
+                          : 'text-[#94a3b8]'
                         }`}
-                    >
-                      <span>{group.label}</span>
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen
-                          ? dark
-                            ? 'rotate-180 text-white'
-                            : 'rotate-180 text-[#005eb8]'
-                          : dark
-                            ? 'text-white/65'
-                            : 'text-[#94a3b8]'
-                          }`}
-                        strokeWidth={ICON_STROKE}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
+                      strokeWidth={ICON_STROKE}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
             {/* Right: Primary CTA + Mobile Toggle */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center justify-end gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={onBookDemo}

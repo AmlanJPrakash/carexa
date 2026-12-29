@@ -17,17 +17,14 @@ const safeguards = [
   {
     icon: Lock,
     title: 'Role-based access',
-    detail: 'Scoped permissions aligned to clinical and operational roles.',
   },
   {
     icon: ClipboardCheck,
     title: 'Auditable activity trails',
-    detail: 'Timestamped record of alerts, reviews, and documentation changes.',
   },
   {
     icon: UserCheck,
     title: 'Mandatory clinician sign-off',
-    detail: 'Licensed teams verify every draft note before it enters the chart.',
   },
 ];
 
@@ -99,9 +96,6 @@ export function SecurityAndCta({ onBookDemo: _onBookDemo }: SecurityAndCtaProps)
               Oversight belongs{' '}
               <span className="block text-[#005eb8]">in the workflow.</span>
             </h2>
-            <p className="mt-5 text-[15.5px] leading-[1.7] text-[#475569]">
-              Governance is built directly into day-to-day review — not bolted on as a separate compliance checklist.
-            </p>
           </ScrollBlurText>
 
           <AnimatedContent
@@ -115,19 +109,14 @@ export function SecurityAndCta({ onBookDemo: _onBookDemo }: SecurityAndCtaProps)
             {safeguards.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="group flex items-start gap-4 py-4">
+                <div key={item.title} className="group flex items-center gap-4 py-4">
                   <Icon
-                    className="mt-0.5 h-[19px] w-[19px] shrink-0 text-[#94a3b8] transition-colors duration-300 group-hover:text-[#005eb8]"
+                    className="h-[19px] w-[19px] shrink-0 text-[#94a3b8] transition-colors duration-300 group-hover:text-[#005eb8]"
                     strokeWidth={ICON_STROKE}
                   />
-                  <div>
-                    <p className="font-display text-[15.5px] font-semibold text-[#051d54]">
-                      {item.title}
-                    </p>
-                    <p className="mt-0.5 text-[13.5px] leading-[1.55] text-[#64748b]">
-                      {item.detail}
-                    </p>
-                  </div>
+                  <p className="font-display text-[16px] font-medium text-[#051d54]">
+                    {item.title}
+                  </p>
                 </div>
               );
             })}

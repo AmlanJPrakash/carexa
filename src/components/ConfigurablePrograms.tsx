@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollBlurText } from './ScrollBlurText';
-import AnimatedContent from './AnimatedContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,46 +8,96 @@ const programs = [
   {
     num: '01',
     title: 'Hypertension',
-    detail: 'Cellular BP trending & morning threshold routing',
+    detail: 'Cellular BP trending',
     image: '/assets/prog-hypertension.jpg',
     imageAlt: 'Minimal blue and white wireless blood pressure monitor',
   },
   {
     num: '02',
     title: 'Heart failure',
-    detail: 'Daily weight tracking & early fluid-shift flags',
+    detail: 'Daily weight tracking',
     image: '/assets/prog-heart-failure.jpg',
     imageAlt: 'Minimal blue and white smart digital weight scale',
   },
   {
     num: '03',
     title: 'Diabetes',
-    detail: 'Real-time glycemic logs & adherence outreach',
+    detail: 'Glycemic logs',
     image: '/assets/prog-diabetes.jpg',
     imageAlt: 'Minimal blue and white wearable continuous glucose sensor',
   },
   {
     num: '04',
     title: 'COPD',
-    detail: 'SpO2 monitoring & rapid exacerbation triage',
+    detail: 'SpO2 monitoring',
     image: '/assets/prog-copd.jpg',
     imageAlt: 'Minimal blue and white fingertip pulse oximeter',
   },
   {
     num: '05',
     title: 'Post-discharge',
-    detail: '30-day transition checklists & follow-up calls',
+    detail: '30-day transitions',
     image: '/assets/prog-post-discharge.jpg',
     imageAlt: 'Minimal blue and white home care transition and tablet',
   },
   {
     num: '06',
     title: 'Pregnancy & postpartum',
-    detail: 'Maternal BP monitoring & symptom escalation',
+    detail: 'Maternal BP',
     image: '/assets/prog-maternal.jpg',
     imageAlt: 'Minimal blue and white maternal home monitoring kit',
   },
 ];
+
+function ProgramConstellation() {
+  const nodes = [
+    { x: 110, y: 24 },
+    { x: 184, y: 68 },
+    { x: 184, y: 152 },
+    { x: 110, y: 196 },
+    { x: 36, y: 152 },
+    { x: 36, y: 68 },
+  ];
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 220 220"
+      fill="none"
+      className="mt-10 h-[220px] w-[220px]"
+    >
+      <circle cx="110" cy="110" r="86" stroke="#dbeafe" strokeDasharray="4 4" strokeWidth="1.25" />
+      <circle cx="110" cy="110" r="54" stroke="#e2e8f0" strokeWidth="1" />
+      {nodes.map((n, i) => (
+        <g key={i}>
+          <line
+            x1="110"
+            y1="110"
+            x2={n.x}
+            y2={n.y}
+            stroke="#005eb8"
+            strokeOpacity="0.35"
+            strokeWidth="1.25"
+            className="animate-dash-flow"
+          />
+          <circle cx={n.x} cy={n.y} r="6" fill="#eff6ff" stroke="#005eb8" strokeWidth="1.75" />
+        </g>
+      ))}
+      <circle cx="110" cy="110" r="24" fill="#005eb8" />
+      <text
+        x="110"
+        y="115"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontSize="12"
+        fontWeight="700"
+        fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+      >
+        CX
+      </text>
+    </svg>
+  );
+}
 
 export function ConfigurablePrograms() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -94,72 +142,22 @@ export function ConfigurablePrograms() {
       id="programs"
       className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-32"
     >
-      {/* Asymmetric 5 / 7 Editorial Split: Sticky Narrative Left + Staggered Studio Gallery Right */}
+      {/* Asymmetric 4 / 8 Split: Minimal Graphic Anchor Left + Staggered Studio Gallery Right */}
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left Sticky CareXa Anchor */}
-        <div className="lg:sticky lg:top-28 lg:col-span-5">
-          <ScrollBlurText blur={10} y={24}>
-            <h2 className="font-display text-[36px] font-light leading-[1.06] tracking-[-0.03em] text-[#051d54] sm:text-[48px] lg:text-[54px]">
-              One platform.{' '}
-              <span className="block text-[#005eb8]">Every program.</span>
-            </h2>
-            <p className="mt-5 max-w-[400px] text-[15.5px] leading-[1.7] text-[#475569]">
-              Configure condition pathways, alert thresholds, and outreach cadences on one shared patient layer — without stitching together single-disease vendors.
-            </p>
-          </ScrollBlurText>
-
-          {/* Clean Subtle Hub Mark + Indexed Program Overview */}
-          <AnimatedContent
-            distance={20}
-            duration={0.8}
-            blur={4}
-            ease="expo.out"
-            className="mt-10 rounded-[12px] border border-[#e2e8f0] bg-[#f7faff] p-6"
-          >
-            <div className="flex items-center gap-4 border-b border-[#e2e8f0] pb-5">
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#005eb8]/25 bg-white">
-                <span
-                  aria-hidden="true"
-                  className="animate-pulse-ring absolute inset-0 rounded-full border border-[#005eb8]/30"
-                />
-                <span className="font-display text-[13px] font-bold tracking-[-0.03em] text-[#051d54]">
-                  C<span className="text-[#005eb8]">X</span>
-                </span>
-              </div>
-              <div>
-                <p className="font-display text-[16px] font-semibold text-[#051d54]">
-                  Unified CareXa Core
-                </p>
-                <p className="text-[13px] text-[#64748b]">
-                  6 pre-structured longitudinal pathways
-                </p>
-              </div>
-            </div>
-
-            <ul className="mt-5 grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
-              {programs.map((program) => (
-                <li key={program.num} className="flex items-baseline gap-2.5 text-[13.5px]">
-                  <span className="font-mono text-[11px] font-semibold text-[#005eb8]">
-                    {program.num}
-                  </span>
-                  <span className="font-medium text-[#0f172a]">{program.title}</span>
-                </li>
-              ))}
-            </ul>
-          </AnimatedContent>
+        <div className="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 className="font-display text-[38px] font-light leading-[1.04] tracking-[-0.03em] text-[#051d54] sm:text-[50px] lg:text-[56px]">
+            One platform.{' '}
+            <span className="block text-[#005eb8]">Every program.</span>
+          </h2>
+          <p className="mt-4 max-w-[280px] text-[15px] leading-[1.6] text-[#64748b]">
+            Six longitudinal pathways on one shared core.
+          </p>
+          <ProgramConstellation />
         </div>
 
-        {/* Right Asymmetric Staggered 2-Column Studio Product Gallery (non-clickable articles) */}
-        <div className="hidden grid-cols-2 items-start gap-6 lg:col-span-7 lg:grid">
-          {/* Left gallery column */}
-          <AnimatedContent
-            distance={28}
-            duration={0.8}
-            stagger={0.1}
-            blur={4}
-            ease="expo.out"
-            className="flex flex-col gap-6"
-          >
+        {/* Desktop Staggered 2-Column Studio Product Gallery */}
+        <div className="hidden grid-cols-2 items-start gap-6 lg:col-span-8 lg:grid">
+          <div className="flex flex-col gap-6">
             {leftPrograms.map((program) => (
               <article
                 key={program.title}
@@ -172,73 +170,56 @@ export function ConfigurablePrograms() {
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
-                <div className="p-5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#051d54]">
+                <div className="flex items-baseline justify-between gap-2 p-5">
+                  <div>
+                    <h3 className="font-display text-[17.5px] font-semibold leading-[1.25] text-[#051d54]">
                       {program.title}
                     </h3>
-                    <span className="font-mono text-[11px] font-medium text-[#94a3b8]">
-                      {program.num}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#475569]">
-                    {program.detail}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </AnimatedContent>
-
-          {/* Right gallery column with asymmetric vertical offset + gentle scroll parallax */}
-          <div ref={colRightRef} className="mt-14 will-change-transform">
-            <AnimatedContent
-              distance={28}
-              duration={0.8}
-              stagger={0.1}
-              delay={0.12}
-              blur={4}
-              ease="expo.out"
-              className="flex flex-col gap-6"
-            >
-              {rightPrograms.map((program) => (
-                <article
-                  key={program.title}
-                  className="overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#f2f6fb]">
-                    <img
-                      src={program.image}
-                      alt={program.imageAlt}
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-display text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#051d54]">
-                        {program.title}
-                      </h3>
-                      <span className="font-mono text-[11px] font-medium text-[#94a3b8]">
-                        {program.num}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#475569]">
+                    <p className="mt-0.5 text-[13px] text-[#64748b]">
                       {program.detail}
                     </p>
                   </div>
-                </article>
-              ))}
-            </AnimatedContent>
+                  <span className="font-mono text-[11px] font-medium text-[#94a3b8]">
+                    {program.num}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div ref={colRightRef} className="mt-14 flex flex-col gap-6 will-change-transform">
+            {rightPrograms.map((program) => (
+              <article
+                key={program.title}
+                className="overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#f2f6fb]">
+                  <img
+                    src={program.image}
+                    alt={program.imageAlt}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+                <div className="flex items-baseline justify-between gap-2 p-5">
+                  <div>
+                    <h3 className="font-display text-[17.5px] font-semibold leading-[1.25] text-[#051d54]">
+                      {program.title}
+                    </h3>
+                    <p className="mt-0.5 text-[13px] text-[#64748b]">
+                      {program.detail}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] font-medium text-[#94a3b8]">
+                    {program.num}
+                  </span>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
 
-        {/* Mobile / Tablet Clean Responsive Grid */}
-        <AnimatedContent
-          distance={24}
-          duration={0.75}
-          stagger={0.06}
-          ease="expo.out"
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden"
-        >
+        {/* Mobile / Tablet Responsive Grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
           {programs.map((program) => (
             <article
               key={program.title}
@@ -251,22 +232,22 @@ export function ConfigurablePrograms() {
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-              <div className="p-5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-[18px] font-semibold leading-[1.25] text-[#051d54]">
+              <div className="flex items-baseline justify-between gap-2 p-5">
+                <div>
+                  <h3 className="font-display text-[17.5px] font-semibold leading-[1.25] text-[#051d54]">
                     {program.title}
                   </h3>
-                  <span className="font-mono text-[11px] font-medium text-[#94a3b8]">
-                    {program.num}
-                  </span>
+                  <p className="mt-0.5 text-[13px] text-[#64748b]">
+                    {program.detail}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-[14px] leading-[1.55] text-[#475569]">
-                  {program.detail}
-                </p>
+                <span className="font-mono text-[11px] font-medium text-[#94a3b8]">
+                  {program.num}
+                </span>
               </div>
             </article>
           ))}
-        </AnimatedContent>
+        </div>
       </div>
     </section>
   );

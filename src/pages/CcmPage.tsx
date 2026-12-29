@@ -115,74 +115,61 @@ interface CcmPageProps {
 export function CcmPage({ onBookDemo }: CcmPageProps) {
   return (
     <div className="bg-white text-[#0f172a]">
-      {/* Asymmetric Full-Bleed Royal-Blue Hero (~80% viewport) with seamless right-edge portrait blend */}
-      <section className="carexa-royal-gradient relative flex min-h-[80svh] w-full items-center overflow-hidden text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] overflow-hidden lg:block"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 16%, black 44%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 16%, black 44%, black 100%)',
-          }}
-        >
-          <img
-            src="/assets/ccm-empathetic-call.jpg"
-            alt="Nurse listening attentively during a monthly chronic care check-in call"
-            className="h-full w-full object-cover object-[65%_25%] saturate-[0.92] contrast-[1.04]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#020a24]/65 via-[#041848]/20 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#020a24]/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#020a24]/35 to-transparent" />
+      {/* Full-View 50/50 Architectural Split Hero */}
+      <section className="relative grid min-h-[100svh] w-full grid-cols-1 overflow-hidden lg:grid-cols-12">
+        {/* Left Royal-Blue Architectural Panel */}
+        <div className="carexa-royal-gradient relative flex items-center text-white lg:col-span-6">
+          <div className="ml-auto flex w-full max-w-[640px] flex-col justify-center px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:px-14">
+            <AnimatedContent
+              trigger="mount"
+              distance={30}
+              duration={0.95}
+              ease="expo.out"
+              blur={8}
+              stagger={0.1}
+            >
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93c5fd]">
+                Program · CCM
+              </p>
+              <h1 className="mt-4 font-display text-[42px] font-light leading-[1.03] tracking-[-0.038em] sm:text-[56px] lg:text-[64px]">
+                Chronic Care{' '}
+                <span className="block text-[#93c5fd]">Management</span>
+              </h1>
+              <p className="mt-6 max-w-[460px] text-[16.5px] font-light leading-[1.68] text-white/86 sm:text-[18px]">
+                Coordinate ongoing care between visits for patients with two or more chronic conditions — no hardware or device logistics required.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={onBookDemo}
+                  className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[8px] bg-white px-7 font-display text-[14.5px] font-semibold text-[#051d54] transition hover:bg-[#e6f2ff]"
+                >
+                  <span>Talk to our team</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={ICON_STROKE} />
+                </button>
+              </div>
+            </AnimatedContent>
+          </div>
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-12 lg:px-10">
-          <AnimatedContent
-            trigger="mount"
-            distance={30}
-            duration={0.95}
-            ease="expo.out"
-            blur={8}
-            stagger={0.1}
-            className="lg:col-span-6"
-          >
-            <h1 className="font-display text-[40px] font-light leading-[1.04] tracking-[-0.035em] sm:text-[56px] lg:text-[64px]">
-              Chronic Care{' '}
-              <span className="block text-[#8ac4ff]">Management</span>
-            </h1>
-            <p className="mt-6 max-w-[500px] text-[16.5px] font-light leading-[1.68] text-white/86 sm:text-[18px]">
-              Coordinate ongoing care between visits for patients with two or more chronic conditions — no hardware or device logistics required.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onBookDemo}
-                className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[8px] bg-white px-7 font-display text-[14.5px] font-semibold text-[#051d54] transition hover:bg-[#e6f2ff]"
-              >
-                <span>Talk to our team</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={ICON_STROKE} />
-              </button>
-            </div>
-          </AnimatedContent>
-
-          <AnimatedContent
-            trigger="mount"
-            distance={30}
-            duration={0.95}
-            delay={0.1}
-            blur={6}
-            ease="expo.out"
-            className="lg:hidden"
-          >
-            <div className="overflow-hidden rounded-[12px] border border-white/15 bg-[#020c26]">
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  src="/assets/ccm-empathetic-call.jpg"
-                  alt="Nurse listening attentively during a monthly chronic care check-in call"
-                  className="h-full w-full object-cover object-[65%_25%] saturate-[0.9] contrast-[1.03]"
-                />
-              </div>
-            </div>
-          </AnimatedContent>
+        {/* Right Full-Bleed Architectural Portrait Panel */}
+        <div className="relative flex min-h-[380px] flex-col bg-[#f8fbff] lg:col-span-6 lg:min-h-[100svh]">
+          <div className="relative flex-1 overflow-hidden">
+            <img
+              src="/assets/ccm-empathetic-call.jpg"
+              alt="Nurse listening attentively during a monthly chronic care check-in call"
+              className="absolute inset-0 h-full w-full object-cover object-[60%_24%] saturate-[0.92] contrast-[1.04]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e8f0] bg-white px-6 py-4 sm:px-8">
+            <span className="font-display text-[13.5px] font-semibold text-[#051d54]">
+              Monthly coordination · Between visits
+            </span>
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#005eb8]">
+              Care-team led
+            </span>
+          </div>
         </div>
       </section>
 
@@ -354,22 +341,102 @@ export function CcmPage({ onBookDemo }: CcmPageProps) {
         objectPosition="object-[50%_28%]"
       />
 
-      {/* Open Editorial Benefits */}
-      <section className="mx-auto max-w-[1280px] px-5 pb-16 pt-20 sm:px-8 sm:pt-24 lg:px-10 lg:pb-20">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
-          {benefits.map((b) => (
-            <div key={b.heading} className="border-t-2 border-[#005eb8] pt-6">
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-[20px] font-semibold text-[#051d54]">
+      {/* Open Editorial Benefits with Custom Graphics & Generous Breathing Room */}
+      <section className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 sm:py-32 lg:px-10 lg:py-36">
+        <div className="max-w-[620px]">
+          <h2 className="font-display text-[34px] font-light leading-[1.08] tracking-[-0.03em] text-[#051d54] sm:text-[46px]">
+            Built for everyone{' '}
+            <span className="text-[#005eb8]">in the care loop.</span>
+          </h2>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+          {benefits.map((b, idx) => (
+            <div
+              key={b.heading}
+              className="flex flex-col rounded-[12px] border border-[#e2e8f0] bg-white p-7 sm:p-8"
+            >
+              {/* Minimal Custom Graphic per Audience */}
+              <div className="relative mb-7 flex h-[136px] items-center justify-center overflow-hidden rounded-[8px] border border-[#e2e8f0] bg-[#f7faff] px-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-45"
+                  style={{
+                    backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+                    backgroundSize: '18px 18px',
+                  }}
+                />
+
+                {idx === 0 && (
+                  <svg viewBox="0 0 240 80" className="relative z-10 h-[80px] w-full max-w-[240px]" fill="none">
+                    <path d="M 16 48 Q 68 18, 120 40 T 224 30" stroke="#005eb8" strokeWidth="2.25" strokeLinecap="round" />
+                    <circle cx="32" cy="40" r="5" fill="#fff" stroke="#005eb8" strokeWidth="2" />
+                    <circle cx="120" cy="40" r="5" fill="#fff" stroke="#005eb8" strokeWidth="2" />
+                    <circle cx="208" cy="34" r="10" fill="#005eb8" fillOpacity="0.16" className="animate-pulse-ring" />
+                    <circle cx="208" cy="34" r="5" fill="#005eb8" />
+                    <text x="32" y="66" textAnchor="middle" fill="#64748b" fontSize="8.5" fontFamily="monospace">WK 1</text>
+                    <text x="120" y="66" textAnchor="middle" fill="#64748b" fontSize="8.5" fontFamily="monospace">WK 2</text>
+                    <text x="208" y="66" textAnchor="middle" fill="#005eb8" fontSize="8.5" fontFamily="monospace" fontWeight="600">WK 4</text>
+                  </svg>
+                )}
+
+                {idx === 1 && (
+                  <div className="relative z-10 flex w-full max-w-[230px] items-center justify-between gap-2">
+                    {['MA', 'RN', 'MD'].map((role, rIdx) => (
+                      <div key={role} className="flex flex-1 items-center gap-2">
+                        <span
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold ${
+                            rIdx === 1
+                              ? 'border-[#005eb8] bg-[#005eb8] text-white'
+                              : 'border-[#dbeafe] bg-white text-[#051d54]'
+                          }`}
+                        >
+                          {role}
+                        </span>
+                        {rIdx < 2 && (
+                          <span className="h-[2px] flex-1 bg-[#005eb8]/40" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {idx === 2 && (
+                  <div className="relative z-10 flex w-full max-w-[210px] flex-col gap-2">
+                    {[
+                      { label: 'RPM', w: 'w-full', active: false },
+                      { label: 'CCM', w: 'w-[86%]', active: true },
+                      { label: 'PCM', w: 'w-[72%]', active: false },
+                    ].map((bar) => (
+                      <div key={bar.label} className="flex items-center gap-2.5">
+                        <span className="w-8 font-mono text-[10px] font-semibold text-[#051d54]">
+                          {bar.label}
+                        </span>
+                        <div className="h-3.5 flex-1 overflow-hidden rounded-[4px] bg-[#e2e8f0]/70">
+                          <div
+                            className={`h-full rounded-[4px] ${bar.w} ${
+                              bar.active ? 'bg-[#005eb8]' : 'bg-[#68b2fc]/70'
+                            }`}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2 border-b border-[#f1f5f9] pb-4">
+                <h3 className="font-display text-[21px] font-semibold text-[#051d54]">
                   {b.heading}
                 </h3>
-                <span className="font-mono text-[11px] font-semibold text-[#94a3b8]">
+                <span className="font-mono text-[11px] font-semibold text-[#005eb8]">
                   {b.num}
                 </span>
               </div>
-              <ul className="mt-5 space-y-3">
+
+              <ul className="mt-5 space-y-3.5">
                 {b.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-[1.58] text-[#475569]">
+                  <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-[#475569]">
                     <Check className="mt-1 h-4 w-4 shrink-0 text-[#005eb8]" strokeWidth={2.25} />
                     <span>{item}</span>
                   </li>
@@ -379,12 +446,12 @@ export function CcmPage({ onBookDemo }: CcmPageProps) {
           ))}
         </div>
 
-        <p className="mt-10 text-[12.5px] text-[#64748b]">
+        <p className="mt-14 text-[12.5px] leading-[1.6] text-[#64748b]">
           Billing codes, eligibility, and reimbursement vary by payer and clinical documentation. Confirm program details with qualified coding and clinical leads prior to deployment.
         </p>
 
         {/* Closing Royal-Blue CTA */}
-        <div className="carexa-royal-gradient mt-12 flex flex-col items-start justify-between gap-8 rounded-[12px] p-8 text-white sm:flex-row sm:items-center sm:p-14">
+        <div className="carexa-royal-gradient mt-20 flex flex-col items-start justify-between gap-8 rounded-[12px] p-8 text-white sm:flex-row sm:items-center sm:p-14">
           <div className="max-w-[560px]">
             <h2 className="font-display text-[30px] font-light leading-[1.12] tracking-[-0.025em] sm:text-[38px]">
               Add CCM alongside <span className="text-[#8ac4ff]">your workflows.</span>

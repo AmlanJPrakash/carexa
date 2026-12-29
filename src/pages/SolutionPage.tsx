@@ -55,9 +55,9 @@ const allCards = {
 const solutions: Record<string, SolutionData> = {
   'physician-groups': {
     slug: 'physician-groups',
-    title: 'Physician Groups',
-    heroTitle: 'Extend care',
-    heroHighlight: 'between office visits',
+    title: 'Clinics & Outpatient Practices',
+    heroTitle: 'Clinics &',
+    heroHighlight: 'Outpatient Practices',
     heroSubtitle:
       'Support RPM & longitudinal programs with patient enrollment, connected readings, outreach, telehealth, documentation, & focused care-team worklists.',
     heroObjectPosition: 'object-[54%_26%]',
@@ -86,9 +86,9 @@ const solutions: Record<string, SolutionData> = {
   },
   'skilled-nursing': {
     slug: 'skilled-nursing',
-    title: 'Skilled Nursing & Post-Acute',
-    heroTitle: 'Give frontline teams a',
-    heroHighlight: 'connected operating view',
+    title: 'Post-Acute & Residential Facilities',
+    heroTitle: 'Post-Acute &',
+    heroHighlight: 'Residential Facilities',
     heroSubtitle:
       'Coordinate resident monitoring, care plans, tasks, escalation, telehealth, and documentation across facilities and clinical partners.',
     heroObjectPosition: 'object-[54%_24%]',
@@ -117,9 +117,9 @@ const solutions: Record<string, SolutionData> = {
   },
   'health-systems': {
     slug: 'health-systems',
-    title: 'Health Systems',
-    heroTitle: 'Connect patient-generated data',
-    heroHighlight: 'with enterprise workflows',
+    title: 'Enterprise Health Systems',
+    heroTitle: 'Enterprise',
+    heroHighlight: 'Health Systems',
     heroSubtitle:
       'Create a more consistent layer for monitoring, coordination, engagement, and documentation across outpatient, post-discharge, and virtual-care programs.',
     heroObjectPosition: 'object-center',
@@ -148,9 +148,9 @@ const solutions: Record<string, SolutionData> = {
   },
   'value-based-care': {
     slug: 'value-based-care',
-    title: 'Value-Based Care',
-    heroTitle: 'Support consistent',
-    heroHighlight: 'population workflows',
+    title: 'Population Health & ACOs',
+    heroTitle: 'Population Health',
+    heroHighlight: '& ACOs',
     heroSubtitle:
       'Organize engagement, monitoring, follow-up, and risk-related signals so distributed teams can work from a shared operating view.',
     heroObjectPosition: 'object-[52%_28%]',
@@ -179,9 +179,9 @@ const solutions: Record<string, SolutionData> = {
   },
   'virtual-care': {
     slug: 'virtual-care',
-    title: 'Virtual Care',
-    heroTitle: 'Coordinate work across a',
-    heroHighlight: 'distributed care model',
+    title: 'Distributed & Digital Clinics',
+    heroTitle: 'Distributed &',
+    heroHighlight: 'Digital Clinics',
     heroSubtitle:
       'Prioritize patients, manage outreach, support virtual encounters, and preserve an auditable timeline from one workspace.',
     heroObjectPosition: 'object-[54%_26%]',
