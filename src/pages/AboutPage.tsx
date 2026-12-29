@@ -56,7 +56,7 @@ const leaders: Leader[] = [
     id: 'bk-nayak',
     name: 'BK Nayak',
     role: 'Co-founder & CEO',
-    img: '/assets/eb64d8b6badadaae56bca541ead355e43515e98f.png',
+    img: '/assets/bk-nayak.jpg',
     linkedin: '#',
     bio: [
       'Dr. BK Nayak is the founder and CEO of Carexa Health and the Founder and CEO of Spikewell—a healthcare AI and software engineering company—that has partnered with leading U.S. hospitals and health systems to deliver advanced technology solutions. Previously, he led technology development at Corning Incorporated, where his work resulted in more than 20 U.S. patents and generated billions of dollars in revenue.',
@@ -67,7 +67,7 @@ const leaders: Leader[] = [
     id: 'joseph-de-veyra',
     name: 'Joseph De Veyra',
     role: 'Co-founder & COO',
-    img: '/assets/463ff30440d3de9187b61018821a9d46ecddb7d1.png',
+    img: '/assets/joseph-de-veyra.jpg',
     linkedin: '#',
     bio: [
       'Dr. Joseph de Veyra is Co-Founder and Chief Operating Officer of Carexa Health. He is a Doctor of Nursing Practice (DNP) and accomplished healthcare executive with extensive experience in clinical operations, quality improvement, and healthcare transformation. Prior to co-founding Carexa, Dr. de Veyra served as Associate Chief Nursing Officer and Administrator at Harborview Medical Center, the University of Washington’s Level I adult and pediatric trauma center and the only such center serving Washington, Alaska, Montana, and Idaho.',
