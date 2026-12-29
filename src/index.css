@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-brand-500: #005eb8;
+  --color-brand-700: #003e7e;
+  --color-brand-800: #002d5e;
+  --color-brand-950: #081b39;
+  --color-brand-200: #aed5f2;
+  --color-brand-surface: #deeefd;
+
+  --color-void: #030916;
+  --color-void-surface: #071226;
+  --color-void-elevated: #0b1b36;
+  --color-signal-cyan: #68b2fc;
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  --color-canvas-bg: #f8fafc;
+  --color-card-surface: #ffffff;
+  --color-border-subtle: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Strict 4-point corner radius scale */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: #ffffff;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Floating animation for orbital program nodes */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-slow 6s ease-in-out 2s infinite;
+}
+
+/* Subtle slow orbital spin for atmospheric constellation rings */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 90s linear infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbit-spin 64s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-spin-reverse 64s linear infinite;
+  will-change: transform;
+}
+
+.orbit-stage:hover .animate-orbit-cw,
+.orbit-stage:hover .animate-orbit-ccw {
+  animation-play-state: paused;
+}
+
+/* Signal pulse line for hero scroll cue */
+@keyframes signal-line {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0.2; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  51% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0.2; }
+}
+
+.animate-signal-line {
+  animation: signal-line 2.6s ease-in-out infinite;
+}
+
+/* Mega-menu enter animation */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdown-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal backdrop & panel animations */
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-out {
+  animation: backdrop-out 180ms ease-in forwards;
+}
+
+.animate-modal-in {
+  animation: modal-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-out {
+  animation: modal-out 180ms ease-in forwards;
+}
+
+/* Scroll-reveal fallback utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Carexa #005eb8 analogous royal-blue gradients (no dots, no waves, no teal drift) */
+.amaterasu-gradient {
+  background-color: #031538;
+  background-image:
+    radial-gradient(ellipse 68% 72% at 66% 84%, rgba(104, 178, 252, 0.72) 0%, rgba(28, 122, 224, 0.5) 38%, rgba(0, 94, 184, 0) 76%),
+    radial-gradient(ellipse 60% 66% at 72% 20%, rgba(30, 126, 224, 0.68) 0%, rgba(0, 94, 184, 0.28) 52%, rgba(3, 21, 56, 0) 82%),
+    radial-gradient(ellipse 58% 82% at 8% 52%, rgba(2, 12, 38, 0.96) 0%, rgba(5, 29, 84, 0.55) 54%, rgba(3, 21, 56, 0) 86%),
+    linear-gradient(125deg, #020c26 0%, #06215c 38%, #004e9e 72%, #005eb8 100%);
+}
+
+.carexa-royal-gradient {
+  background-color: #020c26;
+  background-image:
+    radial-gradient(ellipse 58% 68% at 78% 36%, rgba(30, 126, 224, 0.52) 0%, rgba(0, 94, 184, 0.26) 44%, rgba(2, 12, 38, 0) 78%),
+    radial-gradient(ellipse 46% 52% at 88% 82%, rgba(0, 94, 184, 0.42) 0%, rgba(5, 29, 84, 0.16) 55%, rgba(2, 12, 38, 0) 82%),
+    linear-gradient(135deg, #020a24 0%, #041848 48%, #072973 100%);
+}
+
+.amaterasu-band-dark {
+  background-color: #031538;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 70% 60%, rgba(0, 94, 184, 0.42) 0%, rgba(6, 43, 110, 0.18) 55%, rgba(3, 21, 56, 0) 86%),
+    linear-gradient(180deg, #051d54 0%, #020c26 100%);
+}
+
+/* Subtle panel transition for tab switches and route changes */
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Animated dashed flow connector for Intelligence Engine diagram */
+@keyframes dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 5 5;
+  animation: dash-flow 1.8s linear infinite;
+}
+
+.animate-dash-flow-reverse {
+  stroke-dasharray: 5 5;
+  animation: dash-flow 1.8s linear infinite reverse;
+}
+
+/* Smooth horizontal waveform drift inside the Intelligence Engine hub */
+@keyframes wave-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-wave-slide {
+  animation: wave-slide 9s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-slide-slow {
+  animation: wave-slide 14s linear infinite reverse;
+  will-change: transform;
+}
+
+/* Soft shimmering wave for signal/outcome matrix dots */
+@keyframes dot-wave {
+  0%, 100% { opacity: 0.25; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.animate-dot-wave {
+  animation: dot-wave 2.8s ease-in-out infinite;
+}
+
+/* Gentle horizontal signal pulse for architecture connector arrows */
+@keyframes arrow-flow {
+  0%, 100% { transform: translateX(-3px); opacity: 0.45; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+
+.animate-arrow-flow {
+  animation: arrow-flow 2.4s ease-in-out infinite;
+}
+
+/* Expanding hairline halo ring for focal icons and hubs */
+@keyframes pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.55; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Ultra-slow breathing ambient shift for royal-blue hero & band gradients */
+@keyframes gradient-breathe {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.amaterasu-gradient,
+.carexa-royal-gradient {
+  background-size: 130% 130%;
+  animation: gradient-breathe 18s ease-in-out infinite;
+}
+
+/* Infinite logo marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-orbit-slow,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-signal-line,
+  .animate-dropdown-in,
+  .animate-marquee,
+  .animate-backdrop-in,
+  .animate-backdrop-out,
+  .animate-modal-in,
+  .animate-modal-out,
+  .animate-panel-enter,
+  .animate-page-enter,
+  .animate-arrow-flow,
+  .animate-dash-flow,
+  .animate-dash-flow-reverse,
+  .animate-wave-slide,
+  .animate-wave-slide-slow,
+  .animate-dot-wave,
+  .animate-pulse-ring,
+  .amaterasu-gradient,
+  .carexa-royal-gradient {
+    animation: none;
+  }
+}

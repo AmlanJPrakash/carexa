@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="blueRibbon" x1="200" y1="120" x2="440" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5ba8f5"/>
+      <stop offset="48%" stop-color="#005eb8"/>
+      <stop offset="100%" stop-color="#051d54"/>
+    </linearGradient>
+    <linearGradient id="whiteRibbon" x1="220" y1="100" x2="410" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dceaff"/>
+    </linearGradient>
+    <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#051d54" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#051d54" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="320" cy="368" rx="165" ry="24" fill="url(#floor)"/>
+  <!-- Serene protective outer blue sculptural arc -->
+  <path d="M320 98 C 402 98, 458 164, 452 246 C 446 318, 392 356, 326 356 C 282 356, 250 338, 232 308 C 266 322, 314 322, 354 300 C 398 276, 412 222, 386 176 C 368 144, 344 122, 320 98 Z" fill="url(#blueRibbon)"/>
+  <!-- Inner cradling matte-white sculptural form -->
+  <path d="M312 128 C 242 134, 194 190, 196 254 C 198 318, 248 358, 316 356 C 272 340, 246 300, 248 252 C 250 202, 276 160, 312 128 Z" fill="url(#whiteRibbon)" stroke="#d5e4f8" stroke-width="2"/>
+  <!-- Soft floating pearl sphere symbolizing gentle care -->
+  <circle cx="320" cy="240" r="44" fill="url(#whiteRibbon)" stroke="#cbe0fa" stroke-width="2"/>
+  <circle cx="320" cy="240" r="18" fill="#005eb8" opacity="0.18"/>
+  <circle cx="310" cy="230" r="7" fill="#ffffff" opacity="0.9"/>
+</svg>

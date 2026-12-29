@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="cuff" x1="160" y1="150" x2="430" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e7ee0"/>
+      <stop offset="55%" stop-color="#005eb8"/>
+      <stop offset="100%" stop-color="#051d54"/>
+    </linearGradient>
+    <linearGradient id="body" x1="330" y1="190" x2="500" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e6effc"/>
+    </linearGradient>
+    <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#051d54" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#051d54" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="320" cy="364" rx="190" ry="26" fill="url(#floor)"/>
+  <!-- Connected tube -->
+  <path d="M298 286 C 325 325, 360 326, 376 296" stroke="#9ec5ef" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <!-- Soft upper-arm wireless BP cuff cylinder -->
+  <g transform="rotate(-12 248 250)">
+    <rect x="148" y="168" width="194" height="148" rx="74" fill="url(#cuff)"/>
+    <ellipse cx="182" cy="242" rx="34" ry="74" fill="#dcebff" opacity="0.9"/>
+    <ellipse cx="184" cy="242" rx="21" ry="50" fill="#0b3c7d" opacity="0.22"/>
+    <path d="M228 168 L228 316" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <!-- Sleek white wireless monitor module -->
+  <rect x="336" y="196" width="148" height="128" rx="22" fill="url(#body)" stroke="#d5e4f8" stroke-width="2"/>
+  <rect x="356" y="216" width="108" height="62" rx="10" fill="#051d54"/>
+  <!-- Subtle pulse wave line on dark glass screen -->
+  <path d="M368 250 L390 250 L398 232 L408 264 L418 242 L426 250 L452 250" stroke="#7cc0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Minimal cobalt power bar -->
+  <rect x="394" y="295" width="32" height="6" rx="3" fill="#005eb8"/>
+</svg>
